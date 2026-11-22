@@ -135,7 +135,7 @@ window.HEIRLOOM = {
     paletteKicker: "The Colours of the Day",
     paletteTitleFirst: "The wisteria &",
     paletteTitleSecond: "morning gold",
-    paletteIntro: "Soft wisteria and celadon green, morning gold and warm cream — the colours of the garden at first light, worn by our favourite people.",
+    paletteIntro: "Soft wisteria and dawn rose, morning gold and pearl — the colours of the heaven-gate at first light, worn by our favourite people.",
     dressCodeLabel: "Attire · Wisteria & Gold",
     dressCodeTitle: "Colours of the morning garden",
     dressCodeNote: "Lilac silks, celadon linen and gold accessories are most welcome — dress as splendidly as you feel.",
@@ -185,11 +185,11 @@ window.HEIRLOOM = {
 
   palette: [
     { name: "Wisteria Lilac",  color: "#8E7CAB" },
-    { name: "Celadon Green",   color: "#5E8270" },
+    { name: "Dawn Rose",       color: "#E7C9DC" },
     { name: "Morning Gold",    color: "#C9A24B" },
-    { name: "Sapphire Glass",  color: "#274D6D" },
-    { name: "Deep Gold Ink",   color: "#6D5518" },
-    { name: "Warm Cream",      color: "#F6F1E0" }
+    { name: "Heaven Pearl",    color: "#FBF7EB" },
+    { name: "Deep Gold Ink",   color: "#7A5F26" },
+    { name: "Twilight Violet", color: "#453D68" }
   ],
   theme: "fairy",
   themeColors: {},

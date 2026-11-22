@@ -676,9 +676,9 @@
     marjan:   { burgundy: '#7A2E2E', deep: '#5E1F1F', wine: '#3E1212', crimson: '#D99292', champagne: '#C0A052', soft: '#96762F', parchment: '#F6E8DC', ivory: '#FAF1E4', paper: '#FEF8EE', night: '#38120F', nightDeep: '#260A08', olive: '#7A5A3A', oliveDeep: '#5C422A', sage: '#B49C86', rose: '#E8C0A8', ink: '#2C1410', inkSoft: '#6E4038', charcoal: '#A68478' },
     nilofar:  { burgundy: '#2A4A6B', deep: '#1C3854', wine: '#10233A', crimson: '#8FB4D9', champagne: '#C0A052', soft: '#96762F', parchment: '#E8EEF6', ivory: '#F1F4F9', paper: '#FAFBFE', night: '#0F1E33', nightDeep: '#081426', olive: '#3A6E6B', oliveDeep: '#285450', sage: '#8FB0B4', rose: '#C0D4E8', ink: '#121E2A', inkSoft: '#3E5468', charcoal: '#78889C' },
     /* moods of the morning garden — the default fairy (wisteria & gold)
-       suite: verdant dawn nights, wisteria lilac, celadon leaves and
-       warm cream papers; every preset re-tunes the same six roles. */
-    fairy: { burgundy: '#35604C', deep: '#2A4E3E', wine: '#1B352C', crimson: '#DCE6D4', champagne: '#C9A24B', soft: '#7C6128', parchment: '#F2EFDB', ivory: '#F6F3E3', paper: '#FCFAEE', night: '#1D3A31', nightDeep: '#122B25', olive: '#5E7D55', oliveDeep: '#46613E', sage: '#AEC3A6', rose: '#D8C4E4', ink: '#24322A', inkSoft: '#5E6E62', charcoal: '#9CA898' },
+       suite: pearl dawn papers, wisteria plum, champagne gold and
+       dusk-violet nights; every preset re-tunes the same six roles. */
+    fairy: { burgundy: '#6E5899', deep: '#58477F', wine: '#3C3357', crimson: '#F2E5C9', champagne: '#C9A24B', soft: '#8A6D2E', parchment: '#F7F1E0', ivory: '#FBF7EB', paper: '#FEFBF2', night: '#453D68', nightDeep: '#302A4D', olive: '#8FA37E', oliveDeep: '#6E7F5E', sage: '#C4CFB4', rose: '#E7C9DC', ink: '#372E4E', inkSoft: '#6C6486', charcoal: '#A9A3BC' },
     zaytoon:  { burgundy: '#4A5E2A', deep: '#38491C', wine: '#24300E', crimson: '#A9C078', champagne: '#C6A24F', soft: '#9A7B36', parchment: '#F0F2DE', ivory: '#F6F8E8', paper: '#FCFEF2', night: '#1E2812', nightDeep: '#141C0A', olive: '#5E7A3A', oliveDeep: '#445C28', sage: '#A9B880', rose: '#D2E0A8', ink: '#1A2410', inkSoft: '#44582E', charcoal: '#8A9A6C' }
   };
 
@@ -1108,6 +1108,14 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     reveals.forEach(function (el) { io.observe(el); });
+
+    /* the letter is one full-screen fold — its last lines sit inside
+       the observer's -8% margin band on load, so hand the whole letter
+       its cascade at once instead of leaving the venue hidden */
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.arch-card__inner .reveal'),
+      function (el) { el.classList.add('in-view'); io.unobserve(el); }
+    );
   })();
 
   /* ══ 9 · A BREATH OF PARALLAX (GSAP only, never essential) ═════ */

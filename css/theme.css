@@ -55,34 +55,56 @@ body {
       color-mix(in srgb, var(--night-deep) 88%, var(--burgundy) 12%) 100%);
 }
 
-/* ── 3 · the hero — dawn over the Registan ────────────────────── */
+/* ── 3 · the hero — the gate of morning, entering heaven ──────── */
 
 .scene--hero {
   background:
-    radial-gradient(70% 34% at 50% 100%, color-mix(in srgb, var(--champagne) 26%, transparent) 0%, transparent 62%),
+    /* the pearl sun crowning the gate */
+    radial-gradient(46% 26% at 50% 12%,
+      color-mix(in srgb, #FFF8E6 82%, transparent) 0%,
+      color-mix(in srgb, var(--champagne) 30%, transparent) 42%,
+      transparent 74%),
+    /* warm light pooling on the cloud sea */
+    radial-gradient(120% 52% at 50% 108%,
+      color-mix(in srgb, #F7E6C4 66%, transparent) 0%, transparent 60%),
+    /* the heaven dawn — pale gold into pearl into palest blue */
     linear-gradient(180deg,
-      var(--night-deep) 0%,
-      var(--night) 30%,
-      color-mix(in srgb, var(--burgundy) 74%, var(--night) 26%) 56%,
-      color-mix(in srgb, var(--champagne) 30%, var(--burgundy) 70%) 78%,
-      color-mix(in srgb, var(--champagne) 52%, #F7EBCE 48%) 100%);
+      #F4E8CF 0%,
+      #F6F0E1 26%,
+      #EFECF1 52%,
+      #E6E6EF 74%,
+      #EDE2CB 100%);
 }
 
-/* dawn vignette around the whole stage */
+/* god rays fanning from the pearl sun behind the gate crown */
+.scene--hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-conic-gradient(from -86deg at 50% 12%,
+    color-mix(in srgb, #F2DFB2 26%, transparent) 0deg 3.6deg,
+    transparent 3.6deg 10.4deg);
+  -webkit-mask-image: radial-gradient(62% 50% at 50% 12%, #000 0%, transparent 76%);
+  mask-image: radial-gradient(62% 50% at 50% 12%, #000 0%, transparent 76%);
+  opacity: .55;
+}
+
+/* soft golden vignette around the whole heaven */
 .scene--hero::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 42%, transparent 52%, color-mix(in srgb, #0A1B16 44%, transparent) 100%);
+  background: radial-gradient(128% 96% at 50% 42%, transparent 56%, color-mix(in srgb, #8A6D3B 20%, transparent) 100%);
 }
 
-/* the glazed dome reads as the rising sun disc over the iwan */
+/* the glory halo — the pearl sun itself */
 .noor-stage__shamsa {
-  filter: drop-shadow(0 0 34px color-mix(in srgb, var(--champagne) 26%, transparent));
+  filter: drop-shadow(0 0 44px color-mix(in srgb, var(--champagne) 40%, transparent));
 }
 
-/* drifting light motes — dawn pollen over the tiles */
+/* drifting light motes — dawn pollen rising through the gate */
 .noor-stage__mote {
   background: radial-gradient(circle, var(--gold-bright) 0%, transparent 70%);
   box-shadow: 0 0 8px color-mix(in srgb, var(--champagne) 55%, transparent);

@@ -9,26 +9,26 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── the fairy palette (Starhollow dawn) ─────────────────── */
-  --burgundy:      #35604C;   /* deep teal — primary accent        */
-  --burgundy-deep: #2A4E3E;   /* compressed teal                   */
-  --wine:          #1B352C;   /* deep lagoon — dark accents        */
-  --crimson:       #DCE6D4;   /* pale azure — light accent on dark */
-  --champagne:     #C9A24B;   /* saffron gold                      */
-  --champagne-soft:#7C6128;   /* burnished saffron                 */
-  --gold-ink:      #6D5518;   /* deep saffron — TEXT on light (4.5+) */
-  --parchment:     #F2EFDB;   /* warm silk cream                   */
-  --ivory:         #F6F3E3;   /* ivory page ground                 */
-  --paper-raised:  #FCFAEE;   /* raised card paper                 */
-  --night:         #1D3A31;   /* lagoon teal (dark bands)          */
-  --night-deep:    #122B25;   /* deep lapis lagoon                 */
-  --olive:         #5E7D55;   /* sea green                         */
-  --olive-deep:    #46613E;
-  --sage:          #AEC3A6;   /* pale sea                          */
-  --rose:          #D8C4E4;   /* saffron cream                     */
-  --ink:           #24322A;   /* lapis ink (calligraphy black)     */
-  --ink-soft:      #5E6E62;   /* sea umber                         */
-  --charcoal:      #9CA898;
+  /* ── the fairy palette (the Gate of Morning — entering heaven) ── */
+  --burgundy:      #6E5899;   /* wisteria plum — primary accent    */
+  --burgundy-deep: #58477F;   /* deep wisteria                     */
+  --wine:          #3C3357;   /* twilight violet — dark accents    */
+  --crimson:       #F2E5C9;   /* pale gold — light accent on dark  */
+  --champagne:     #C9A24B;   /* champagne gold                    */
+  --champagne-soft:#8A6D2E;   /* burnished gold                    */
+  --gold-ink:      #7A5F26;   /* deep gold — TEXT on light (4.5+)  */
+  --parchment:     #F7F1E0;   /* pearl cream                       */
+  --ivory:         #FBF7EB;   /* pearl page ground                 */
+  --paper-raised:  #FEFBF2;   /* raised card paper                 */
+  --night:         #453D68;   /* dusk violet (dark bands)          */
+  --night-deep:    #302A4D;   /* deep dusk                         */
+  --olive:         #8FA37E;   /* soft sage                         */
+  --olive-deep:    #6E7F5E;
+  --sage:          #C4CFB4;   /* pale sage                         */
+  --rose:          #E7C9DC;   /* blush rose                        */
+  --ink:           #372E4E;   /* plum ink                          */
+  --ink-soft:      #6C6486;   /* lavender umber                    */
+  --charcoal:      #A9A3BC;
 
   /* ── emerald-glow fallbacks from the old base, re-lit gold ── */
   --emerald-glow:  var(--champagne);

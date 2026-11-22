@@ -17,8 +17,8 @@
 }
 
 .scene--hero {
-  padding-top: clamp(3rem, 7vh, 5rem);
-  padding-bottom: clamp(2.6rem, 6vh, 4.2rem);
+  padding: 0 0 2.2rem;
+  min-height: 100svh;
   overflow: hidden;
 }
 
@@ -51,7 +51,7 @@
 
 .noor-stage {
   position: relative;
-  width: min(100%, 1080px);
+  width: 100%;
   margin-inline: auto;
   display: grid;
   justify-items: center;
@@ -64,44 +64,79 @@
    swags read as strays in this composition */
 .noor-orn--swag-bl, .noor-orn--swag-br { display: none; }
 
+/* the cloud sea — heaven's floor, pooling at the base of the gate */
+.noor-stage__clouds {
+  position: absolute;
+  left: -6%;
+  bottom: -3svh;
+  width: 112%;
+  height: 32svh;
+  object-fit: cover;
+  object-position: center 60%;
+  z-index: 0;
+  opacity: .94;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 42%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* the glory — the pearl sun burning behind the gate crown */
 .noor-stage__shamsa {
   position: absolute;
-  top: 32%;
+  top: 8.5%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(100%, 790px);
-  opacity: .45;
+  width: min(56%, 44svh);
+  opacity: .8;
   z-index: 0;
   pointer-events: none;
   user-select: none;
 }
 
 /* hanging fanous lanterns at the shoulders of the sky */
+/* hanging fairy lanterns at the shoulders of the sky */
 .noor-stage__lantern {
   position: absolute;
-  top: -2.4rem;
-  width: clamp(4.8rem, 9vw, 7.4rem);
+  top: clamp(.6rem, 3svh, 2.6rem);
+  width: clamp(4.6rem, 8.5vw, 7rem);
   z-index: 1;
   pointer-events: none;
   user-select: none;
   transform-origin: 50% 0;
   animation: lantern-sway 9s ease-in-out infinite alternate;
 }
-.noor-stage__lantern--l { left: clamp(0rem, 4vw, 5rem); }
-.noor-stage__lantern--r { right: clamp(0rem, 4vw, 5rem); animation-delay: -3.2s; }
+.noor-stage__lantern--l { left: clamp(0rem, 1.6vw, 2.2rem); }
+.noor-stage__lantern--r { right: clamp(0rem, 1.6vw, 2.2rem); animation-delay: -3.2s; }
 @keyframes lantern-sway {
   from { rotate: -2.2deg; }
   to   { rotate: 2.2deg; }
 }
 
-/* the crescent rides above the arch */
-.noor-stage__crescent {
-  position: relative;
+/* wisteria sprays hanging from heaven's eaves */
+.noor-stage__wisteria {
+  position: absolute;
+  top: -1.2%;
+  width: clamp(4.4rem, 7.5vw, 7.4rem);
   z-index: 1;
-  width: clamp(3.2rem, 6.4vw, 4.6rem);
-  margin-bottom: clamp(.3rem, 1.2vh, .8rem);
   pointer-events: none;
   user-select: none;
+}
+.noor-stage__wisteria--l { left: -1.4%; top: -1.8%; }
+.noor-stage__wisteria--r { right: -1.4%; top: -1.8%; transform: scaleX(-1); }
+
+/* the dove descends just before the gate crown */
+.noor-stage__crescent {
+  position: absolute;
+  top: clamp(.4rem, 1.2svh, .9rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: clamp(2.8rem, 5svh, 4.2rem);
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, #8A6D3B 30%, transparent))
+          drop-shadow(0 0 9px color-mix(in srgb, #FFF6DF 60%, transparent));
 }
 
 /* drifting dawn-light motes */
@@ -127,11 +162,17 @@
 
 /* ── the arch card — a pishtaq of glazed tile ─────────────────── */
 
+/* ── the gate card — FULL SCREEN: the wisteria gate fills the whole
+   first viewport. On desktop it rides the full viewport height (dawn
+   sky at the shoulders); on a phone it runs edge to edge, top to
+   bottom. The letter is a grand arch-topped vellum held before the
+   gate — it is NOT caged inside the archway, so it reads large. ── */
+
 .arch-card {
   position: relative;
   z-index: 2;
-  width: min(100%, 560px);
-  aspect-ratio: 711 / 858;
+  width: min(100%, calc(100svh * .5714));
+  height: min(100svh, calc(100vw / .46));
   container-type: inline-size;
 }
 
@@ -139,14 +180,14 @@
 .arch-card::before {
   content: "";
   position: absolute;
-  left: 27%;
-  right: 28%;
-  top: 26%;
-  bottom: 16%;
+  left: 19%;
+  right: 19%;
+  top: 17%;
+  bottom: 11%;
   z-index: 1;
-  background: color-mix(in srgb, #0A1B16 45%, transparent);
-  filter: blur(26px);
-  border-radius: 10px;
+  background: color-mix(in srgb, #3C3357 26%, transparent);
+  filter: blur(30px);
+  border-radius: 34px;
   pointer-events: none;
 }
 
@@ -158,53 +199,97 @@
   object-fit: fill;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 26px 54px color-mix(in srgb, #0A1B16 62%, transparent));
+  filter: drop-shadow(0 26px 54px color-mix(in srgb, #3C3357 46%, transparent));
   z-index: 0;
 }
 
-/* the ivory letter — cut to the iwan's own silhouette so it fills
-   the whole window: the ogive head is traced point-for-point from the
-   window's actual curve in the artwork (tip to springline), the sides
-   ride the window body with a whisper of depth, sill just below */
+/* the vellum letter — a grand arch-topped panel of pearl paper held
+   before the gate, floating over the cloud sea. Gilt double ring,
+   wisteria-washed head, generous room so every word reads. */
 .arch-card__inner {
   position: absolute;
-  left: 20.96%;
-  right: 21.4%;
-  top: 22.84%;
-  bottom: 13.75%;
+  left: 13.5%;
+  right: 13.5%;
+  top: 12.5%;
+  bottom: 8.5%;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 5cqw 4.5cqw 4cqw;
+  padding: 8.5cqw 6cqw 7cqw;
   gap: 0;
-  background: linear-gradient(180deg,
-    var(--paper-raised) 0%,
-    var(--ivory) 52%,
-    color-mix(in srgb, var(--parchment) 80%, var(--ivory) 20%) 100%);
-  border-radius: 3px;
+  background:
+    radial-gradient(74% 26% at 50% 27%,
+      color-mix(in srgb, var(--champagne) 10%, transparent), transparent 72%),
+    radial-gradient(60% 18% at 50% 100%,
+      color-mix(in srgb, var(--rose) 14%, transparent), transparent 74%),
+    linear-gradient(180deg,
+      var(--paper-raised) 0%,
+      var(--ivory) 55%,
+      color-mix(in srgb, var(--parchment) 78%, var(--ivory) 22%) 100%);
+  border-radius: 999px 999px 12px 12px / 30% 30% 10px 10px;
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--champagne) 42%, transparent),
-    inset 0 0 40px color-mix(in srgb, var(--burgundy) 8%, transparent);
-  clip-path: polygon(49.34% 0%, 34.94% 1.47%, 28.93% 3.31%, 25.24% 5.15%, 21.45% 6.99%, 17.69% 8.82%, 14.27% 10.66%, 11.95% 12.5%, 9.92% 14.34%, 8.16% 16.18%, 6.6% 18.01%, 5.24% 19.85%, 4.04% 21.69%, 2.97% 23.53%, 2.09% 25.37%, 1.34% 27.21%, 0.74% 29.04%, 0.25% 30.88%, 0.17% 31.25%, 0% 100%, 100% 100%, 99.83% 31.25%, 99.74% 30.88%, 99.24% 29.04%, 98.64% 27.21%, 97.9% 25.37%, 97.03% 23.53%, 95.98% 21.69%, 94.75% 19.85%, 93.33% 18.01%, 91.71% 16.18%, 89.84% 14.34%, 87.72% 12.5%, 85.29% 10.66%, 82.51% 8.82%, 79.29% 6.99%, 75.42% 5.15%, 70.45% 3.31%, 64.18% 1.47%, 49.78% 0%);
+    inset 0 0 0 1px color-mix(in srgb, var(--champagne) 52%, transparent),
+    inset 0 0 0 7px color-mix(in srgb, var(--champagne) 15%, transparent),
+    inset 0 0 46px color-mix(in srgb, var(--burgundy) 8%, transparent),
+    0 22px 48px color-mix(in srgb, #3C3357 32%, transparent);
+}
+
+/* the gate's wisteria crown cascades OVER the vellum head */
+.arch-card__crown {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 15%, transparent 26%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 15%, transparent 26%);
 }
 .arch-card__inner > * { max-width: 100%; }
-.arch-card__inner > * + * { margin-top: clamp(.14rem, .9cqw, .34rem); }
+.arch-card__inner > * + * { margin-top: clamp(.1rem, .7cqw, .34rem); }
+
+/* the roundel flourish opens the letter — hairline flanks, gold ink */
+.arch-card__orn {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(6px, 2.2cqw, 12px);
+}
+.arch-card__orn i {
+  display: block;
+  width: clamp(20px, 8cqw, 42px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line));
+}
+.arch-card__orn i:last-child { transform: scaleX(-1); }
+.arch-card__orn img {
+  width: clamp(2.2rem, 7.5cqw, 3.6rem);
+  height: auto;
+  opacity: .96;
+}
 
 .arch-card__bismillah {
   font-family: var(--font-editorial);
   font-style: italic;
-  font-size: clamp(.82rem, 2.6cqw, 1.02rem);
-  line-height: 1.45;
+  font-size: clamp(.95rem, 4cqw, min(1.7rem, 2.5svh));
+  line-height: 1.55;
   color: var(--burgundy);
   margin-bottom: 0;
 }
 
-/* the blessing line now lives with the closing words under the arch —
-   the letter keeps only what a letter carries */
-.arch-card__blessing { display: none; }
+.arch-card__blessing {
+  max-width: 88%;
+  margin-top: .5cqw;
+  font-weight: 600;
+  letter-spacing: .13em;
+  font-size: clamp(.56rem, 2.1cqw, min(.75rem, 1.5svh));
+  line-height: 1.8;
+  color: var(--gold-ink);
+}
 
 .arch-card__invite {
   margin-top: 0;
@@ -213,7 +298,7 @@
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: .13em;
-  font-size: clamp(.44rem, 1.8cqw, .54rem);
+  font-size: clamp(.6rem, 2.6cqw, min(.9rem, 1.8svh));
   line-height: 1.7;
   color: var(--ink-soft);
 }
@@ -230,8 +315,8 @@
 .arch-card__name {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(1.5rem, 6cqw, 2.3rem);
-  line-height: 1.05;
+  font-size: clamp(2.1rem, 11.5cqw, min(4.8rem, 7svh));
+  line-height: 1.06;
   color: var(--burgundy);
   text-shadow: 0 1px 0 color-mix(in srgb, var(--champagne) 30%, transparent);
 }
@@ -239,7 +324,7 @@
 .arch-card__and {
   font-family: var(--font-editorial);
   font-style: italic;
-  font-size: clamp(.66rem, 2.1cqw, .84rem);
+  font-size: clamp(.9rem, 3.1cqw, min(1.25rem, 2.2svh));
   color: var(--gold-ink);
   letter-spacing: .08em;
 }
@@ -257,16 +342,14 @@
   background: linear-gradient(90deg, transparent, var(--gold-line));
 }
 .arch-card__rule i:last-child { transform: scaleX(-1); }
-.arch-card__rule img { width: clamp(1.7rem, 5.6%, 2.2rem); height: auto; opacity: .92; }
-/* the closing rule yields its place to the venue lines — the label
-   under the venue name already carries its own dash ornament */
-.arch-card__rule--end { display: none; }
+.arch-card__rule img { height: clamp(1.1rem, 3.4cqw, 1.8rem); width: auto; opacity: .95; }
+.arch-card__rule--end { display: inline-flex; }
 
 .arch-card__date { margin-top: 0; }
 .arch-card__date-week {
   color: var(--gold-ink);
   letter-spacing: .26em;
-  font-size: clamp(.44rem, 1.7cqw, .52rem);
+  font-size: clamp(.5rem, 2.1cqw, min(.68rem, 1.4svh));
 }
 .arch-card__date-row {
   display: flex;
@@ -277,19 +360,23 @@
 }
 .arch-card__date-side {
   color: var(--ink-soft);
-  font-size: clamp(.54rem, 2.2cqw, .66rem);
+  font-size: clamp(.62rem, 2.8cqw, min(.95rem, 1.9svh));
 }
 .arch-card__date-num {
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 4.6cqw, 1.5rem);
+  font-size: clamp(1.5rem, 8.2cqw, min(2.6rem, 4.6svh));
   line-height: 1;
   color: var(--burgundy);
   letter-spacing: .04em;
 }
 
-/* the hour is carried by the countdown, events and particulars —
-   the letter keeps the essence */
-.arch-card__nikah { display: none; }
+.arch-card__nikah {
+  max-width: 100%;
+  letter-spacing: .12em;
+  font-size: clamp(.52rem, 2.2cqw, min(.72rem, 1.5svh));
+  line-height: 1.75;
+  color: var(--gold-ink);
+}
 .arch-card__nikah-sep { color: var(--gold-line); }
 
 .arch-card__venue {
@@ -307,7 +394,7 @@
 }
 .arch-card__venue-name {
   font-family: var(--font-display);
-  font-size: clamp(.82rem, 2.9cqw, 1.02rem);
+  font-size: clamp(.88rem, 3.6cqw, min(1.35rem, 2.6svh));
   letter-spacing: .05em;
   color: var(--ink);
 }
@@ -332,9 +419,9 @@
 }
 .noor-orn--roses-bl,
 .noor-orn--roses-br {
-  bottom: -1.4rem;
-  width: clamp(7.4rem, 16vw, 12.4rem);
-  filter: drop-shadow(0 12px 26px color-mix(in srgb, #0A1B16 42%, transparent));
+  bottom: -1.6rem;
+  width: clamp(8rem, 17vw, 13.5rem);
+  filter: drop-shadow(0 12px 26px color-mix(in srgb, #3C3357 34%, transparent));
 }
 .noor-orn--roses-bl { left: -1rem; transform: rotate(-4deg); }
 .noor-orn--roses-br { right: -1rem; transform: scaleX(-1) rotate(-4deg); }
@@ -365,7 +452,7 @@
   display: inline-flex;
   align-items: center;
   gap: .6rem;
-  color: color-mix(in srgb, var(--ink) 72%, transparent);
+  color: var(--gold-ink);
 }
 .hero-scroll__arrow {
   width: 15px;

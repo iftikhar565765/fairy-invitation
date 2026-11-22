@@ -165,9 +165,12 @@
     <article class="sheet">
       <section id="invitation" class="scene scene--hero" aria-labelledby="invitation-title">
         <div class="noor-stage">
+          <img class="noor-stage__clouds" src="assets/art/clouds-heaven.png" alt="" aria-hidden="true" loading="eager" decoding="async">
           <img class="noor-stage__shamsa" src="assets/art/sunburst-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async" data-element-key="hero-shamsa">
           <img class="noor-stage__lantern noor-stage__lantern--l" src="assets/art/lantern-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async" data-element-key="hero-lantern-l" data-drift="0.6">
           <img class="noor-stage__lantern noor-stage__lantern--r" src="assets/art/lantern-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async" data-element-key="hero-lantern-r" data-drift="0.9">
+          <img class="noor-stage__wisteria noor-stage__wisteria--l" src="assets/art/wisteria-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async">
+          <img class="noor-stage__wisteria noor-stage__wisteria--r" src="assets/art/wisteria-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async">
           <img class="noor-stage__crescent" src="assets/art/dove-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async" data-element-key="hero-crescent">
 
           <i class="noor-stage__mote" style="--x:16%; --y:30%; --s:2.6px; --o:.5;  --t:16s; --d:0s"   aria-hidden="true"></i>
@@ -181,7 +184,10 @@
             aria-label="A wisteria trellis archway with gold trim holding the invitation — a verse line, the names Elowen and Finnian, and the date of the Holy Matrimony.">
             <img class="arch-card__frame" src="assets/art/arch-fairy-tall.png" alt="" aria-hidden="true" loading="eager" decoding="async" data-element-key="hero-arch">
 
-            <figcaption class="arch-card__inner">
+            <figcaption class="arch-card__inner" data-stagger>
+              <span class="arch-card__orn reveal" aria-hidden="true">
+                <i></i><img src="assets/art/divider-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async"><i></i>
+              </span>
               <p class="arch-card__bismillah" data-content="content.verseLine">I have found the one whom my soul loves</p>
               <p class="arch-card__blessing label-caps reveal" data-content="content.invitationEyebrow">With the blessings of our families</p>
               <p class="arch-card__invite reveal" data-content="content.invitationLead">We joyfully invite you to celebrate the Holy Matrimony of</p>
@@ -221,11 +227,16 @@
                 <i></i><img src="assets/art/divider-fairy.png" alt="" aria-hidden="true"><i></i>
               </span>
             </figcaption>
+
+            <!-- the wisteria crown rides OVER the vellum head — stone
+                 and blossom silhouetted against the pearl paper -->
+            <img class="arch-card__crown" src="assets/art/arch-fairy-tall.png" alt="" aria-hidden="true" loading="eager" decoding="async">
           </figure>
 
-          <!-- the full corners — roses and jasmine at the base -->
-          <img class="noor-orn noor-orn--roses-bl" src="assets/art/wisteria-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async" data-element-key="hero-roses-bl">
-          <img class="noor-orn noor-orn--roses-br" src="assets/art/wisteria-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async" data-element-key="hero-roses-br">
+          <!-- the full corners — lilies and wisteria at the base -->
+          <!-- (the gate crown is overlaid on the letter below) -->
+          <img class="noor-orn noor-orn--roses-bl" src="assets/art/corner-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async" data-element-key="hero-roses-bl">
+          <img class="noor-orn noor-orn--roses-br" src="assets/art/corner-fairy.png" alt="" aria-hidden="true" loading="eager" decoding="async" data-element-key="hero-roses-br">
           <img class="noor-orn noor-orn--swag-bl" src="assets/art/swag-fairy.png" alt="" aria-hidden="true" loading="lazy" decoding="async" data-element-key="hero-swag-bl">
           <img class="noor-orn noor-orn--swag-br" src="assets/art/swag-fairy.png" alt="" aria-hidden="true" loading="lazy" decoding="async" data-element-key="hero-swag-br">
         </div>
