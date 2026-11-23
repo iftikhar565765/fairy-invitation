@@ -165,7 +165,10 @@
 .envelope-lace {
   position: absolute;
   width: 128%;
-  opacity: .42;
+  opacity: .3;
+  mix-blend-mode: screen;
+  filter: brightness(1.9) saturate(1.65)
+          drop-shadow(0 0 26px color-mix(in srgb, var(--champagne) 50%, transparent));
   pointer-events: none;
   user-select: none;
 }

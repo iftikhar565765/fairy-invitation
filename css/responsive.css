@@ -22,9 +22,14 @@
 
   /* full-screen gate: nothing floats over the edge-to-edge stone */
   .noor-stage__lantern,
-  .noor-stage__wisteria { display: none; }
+  .noor-stage__wisteria,
+  .noor-stage__dove--far { display: none; }
+  /* the crown dove tucks against the crown, clear of the arch stone */
+  .noor-stage__crescent { left: calc(50% + clamp(3.4rem, 14vw, 5rem)); }
   .arch-card { width: 100%; }
   .arch-card__inner { padding: 8cqw 5.5cqw 6cqw; }
+  .noor-orn--roses-bl,
+  .noor-orn--roses-br { width: clamp(7.5rem, 22vw, 10rem); }
 }
 
 @media (max-width: 560px) {

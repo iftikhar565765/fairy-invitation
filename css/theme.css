@@ -64,6 +64,11 @@ body {
       color-mix(in srgb, #FFF8E6 82%, transparent) 0%,
       color-mix(in srgb, var(--champagne) 30%, transparent) 42%,
       transparent 74%),
+    /* distant cloud banks drifting at the mid-heaven, either side */
+    radial-gradient(15rem 7rem at 6% 42%,
+      color-mix(in srgb, #FFFAEF 52%, transparent) 0%, transparent 70%),
+    radial-gradient(17rem 7.5rem at 94% 48%,
+      color-mix(in srgb, #FFFAEF 46%, transparent) 0%, transparent 70%),
     /* warm light pooling on the cloud sea */
     radial-gradient(120% 52% at 50% 108%,
       color-mix(in srgb, #F7E6C4 66%, transparent) 0%, transparent 60%),
